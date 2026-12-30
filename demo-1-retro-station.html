@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Retro station demo</title>
+<meta name="claude:search" content="Demo website for a generic auto repair shop, styled as an illustrated 1960s roadside service station in turquoise, tomato red and cream. Shows a service menu board with sample prices, tear-off coupons, how a visit works, and phone, address and hours. A sample small business landing page.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link href="https://fonts.googleapis.com/css2?family=Bowlby+One&family=Work+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--sky:#79cfca;--red:#d93a24;--cream:#fff3d6;--deep:#0e3f46;--sun:#ffd45e}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{margin:0;background:var(--cream);color:var(--deep);font:17px/1.55 "Work Sans",system-ui,sans-serif;overflow-x:clip;color-scheme:light}
+h1,h2,h3,.logo,.big{font-family:"Bowlby One","Arial Black",sans-serif;font-weight:400;line-height:1.08;margin:0;text-wrap:balance}
+h1{font-size:clamp(34px,4.6vw,58px)}h2{font-size:clamp(30px,3.6vw,46px)}h3{font-size:20px}
+p{margin:0;max-width:62ch}a{color:inherit}
+.wrap{max-width:1200px;margin:auto;padding-inline:max(20px,3vw)}
+.btn{display:inline-flex;align-items:center;min-height:52px;padding:10px 26px;border-radius:99px;background:var(--red);color:#fff;font-weight:700;font-size:18px;text-decoration:none;box-shadow:0 5px 0 #8f2010;transition:.12s}
+.btn:hover{transform:translateY(2px);box-shadow:0 3px 0 #8f2010}
+.btn.alt{background:var(--cream);color:var(--deep);box-shadow:0 5px 0 #2f8a84}.btn.alt:hover{box-shadow:0 3px 0 #2f8a84}
+:focus-visible{outline:3px solid var(--deep);outline-offset:3px}
+header{position:sticky;top:0;z-index:5;background:var(--red);color:#fff}
+header .wrap{display:flex;align-items:center;gap:8px 28px;min-height:66px}
+.logo{font-size:21px;text-decoration:none;margin-right:auto}
+nav{display:flex;gap:24px}nav a{text-decoration:none;font-weight:600;padding:10px 0}nav a:hover{text-decoration:underline;text-underline-offset:5px}
+header .call{background:var(--cream);color:var(--deep);padding:9px 18px;border-radius:99px;font-weight:700;text-decoration:none;white-space:nowrap}
+.hero{background:var(--sky)}
+.top{display:grid;grid-template-columns:1.25fr 1fr;gap:20px 56px;align-items:end;padding-top:clamp(28px,4vw,52px);padding-bottom:8px}
+.top p{font-size:19px}.acts{display:flex;flex-wrap:wrap;gap:14px;margin-top:20px}
+.scene{display:block;width:100%;height:clamp(330px,39vw,600px)}
+.info{background:var(--deep);color:var(--cream)}
+.info .wrap{display:grid;grid-template-columns:repeat(3,1fr);gap:16px 40px;padding-block:26px}
+.info b{display:block;font-size:19px}
+.sec{padding-block:clamp(56px,7vw,96px)}
+.board{background:var(--red);color:#fff}
+.board h2+p{margin:14px 0 34px}
+.menu{background:var(--deep);color:var(--cream);border:10px solid var(--cream);border-radius:22px;padding:clamp(20px,3.5vw,44px);display:grid;grid-template-columns:1fr 1fr;gap:8px 60px}
+.menu div{padding:15px 0}.menu .l{display:flex;align-items:baseline;gap:10px;font-size:20px;font-weight:700}
+.menu i{flex:1;border-bottom:3px dotted #5fa9a6}.menu .l span:last-child{color:var(--sun);white-space:nowrap}
+.menu p{font-size:16px;color:#c9e4dc;margin-top:3px}.note{font-size:14px;margin-top:16px}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:32px;margin-top:38px}
+.steps svg{width:100%;height:170px;display:block;border-radius:20px;margin-bottom:18px}.steps p{margin-top:8px}
+.deals{background:var(--sun)}
+.cps{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:34px}
+.cp{background:#fff;border-radius:14px;padding:26px;border:3px dashed var(--deep);display:flex;flex-direction:column;gap:10px}
+.cp .big{font-size:44px;color:var(--red)}.cp small{font-size:14px;margin-top:auto}
+.revs{display:grid;grid-template-columns:1fr 1.4fr;gap:44px;align-items:center}
+.rev{background:#fff;border-radius:26px;padding:34px;position:relative}
+.rev:after{content:"";position:absolute;left:46px;bottom:-24px;border:solid transparent;border-width:26px 26px 0 0;border-top-color:#fff}
+.rev p{font-size:21px;font-weight:500}.rev small{display:block;margin-top:12px;font-size:15px}
+.visit{background:var(--sky)}.visit .wrap{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center}
+dl{margin:26px 0 0;display:grid;gap:16px}dt{font-size:15px;font-weight:600}dd{margin:0;font-size:20px;font-weight:700;overflow-wrap:anywhere}
+.sign{background:var(--deep);color:#fff;border-radius:30px;padding:12px;position:relative;margin-bottom:90px}
+.sign>div{border:4px solid #fff;border-radius:20px;padding:38px 20px;text-align:center}
+.sign .big{font-size:clamp(28px,3.7vw,46px);display:block;margin:12px 0 22px;text-decoration:none;white-space:nowrap}
+.sign:before,.sign:after{content:"";position:absolute;top:100%;height:90px;width:18px;background:#8a6a4a;left:26%}.sign:after{left:auto;right:26%}
+footer{background:var(--deep);color:var(--cream);padding-block:32px;font-size:15px}footer .wrap{display:flex;flex-wrap:wrap;gap:10px 40px;justify-content:space-between}
+@media(max-width:820px){nav{display:none}.top,.menu,.steps,.cps,.revs,.visit .wrap{grid-template-columns:1fr}.info .wrap{grid-template-columns:1fr}.steps svg{height:190px}.logo{font-size:17px}.visit .wrap{gap:36px}.sign{margin-bottom:60px}.sign:before,.sign:after{height:60px}.visit{padding-bottom:0}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}html{scroll-behavior:auto}}
+.drive{animation:d 14s linear infinite}@keyframes d{from{transform:translateX(1500px)}to{transform:translateX(-400px)}}
+</style></head><body>
+<header><div class="wrap"><a class="logo" href="#top" data-s="name">Main Street Auto</a>
+<nav><a href="#menu">Services</a><a href="#how">How it works</a><a href="#deals">Coupons</a><a href="#visit">Visit us</a></nav>
+<a class="call" data-tel href="tel:+19105550100" data-s="phone">(910) 555-0100</a></div></header>
+<main id="top">
+<section class="hero"><div class="wrap top"><h1>Pull in. We'll take it from here.</h1>
+<div><p>Oil changes, brakes, tune-ups and the odd noise nobody else can find. Friendly car care, right here in town.</p>
+<div class="acts"><a class="btn" data-tel href="tel:+19105550100">Call the shop</a><a class="btn alt" href="#menu">See the menu</a></div></div></div>
+<svg class="scene" viewBox="0 0 1440 560" preserveAspectRatio="xMidYMax slice" role="img" aria-label="Illustration of a retro roadside service station with a car on the lift and a red pickup out front">
+<defs><linearGradient id="s" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#79cfca"/><stop offset=".8" stop-color="#fbe6b2"/></linearGradient>
+<linearGradient id="gl" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#d8f3ee"/><stop offset="1" stop-color="#79c3c4"/></linearGradient>
+<linearGradient id="bay" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#ffcf6b"/><stop offset="1" stop-color="#c9762f"/></linearGradient>
+<g id="pine"><path d="M0 0L-30 58H-14L-40 104H-18L-48 156H48L18 104H40L14 58H30Z"/><path d="M0 0L30 58H14L40 104H18L48 156H0Z" fill="#0e3f46" opacity=".35"/><rect x="-6" y="154" width="12" height="26" fill="#6b4a35"/></g>
+<g id="bug"><path d="M4 62C2 44 14 40 34 37C50 12 68 4 96 4C126 4 142 16 154 36C168 38 174 46 172 62H158A20 20 0 0 0 118 62H60A20 20 0 0 0 20 62Z"/><path d="M4 62C3 56 4 51 7 48H171Q173 54 172 62H158A20 20 0 0 0 118 62H60A20 20 0 0 0 20 62Z" fill="#000" opacity=".16"/><path d="M48 36C60 18 72 12 88 12V36ZM95 12C120 12 132 20 142 36H95Z" fill="url(#gl)"/><g fill="#14282b"><circle cx="40" cy="64" r="16"/><circle cx="138" cy="64" r="16"/></g><g fill="#fff3d6"><circle cx="40" cy="64" r="7"/><circle cx="138" cy="64" r="7"/></g><circle cx="12" cy="47" r="4" fill="#ffe9a8"/></g></defs>
+<path fill="url(#s)" d="M0 0H1440V560H0z"/><circle cx="1130" cy="250" r="190" fill="#fff0bd" opacity=".45"/><circle cx="1130" cy="250" r="125" fill="#fff3cb"/>
+<g fill="#fff" opacity=".85"><path d="M110 118a30 30 0 0 1 54-18 38 38 0 0 1 70 8 26 26 0 0 1 14 50H118a22 22 0 0 1-8-40z"/><path d="M1225 92a22 22 0 0 1 40-14 28 28 0 0 1 52 8 19 19 0 0 1 8 36h-94a17 17 0 0 1-6-30z"/></g>
+<path fill="#a3cdb6" d="M0 330C140 250 250 260 380 310S640 230 800 290 1090 240 1220 300 1380 290 1440 270V470H0z"/>
+<path fill="#5aa79c" d="M0 390C160 320 300 350 460 380S900 330 1080 370 1340 350 1440 340V470H0z"/>
+<g fill="#2b7d72"><use href="#pine" x="60" y="280"/><use href="#pine" transform="translate(140 318) scale(.78)"/><use href="#pine" transform="translate(352 300) scale(.85)"/><use href="#pine" x="1130" y="276"/><use href="#pine" transform="translate(1215 312) scale(.8)"/><use href="#pine" transform="translate(1390 290) scale(.95)"/></g>
+<path fill="#e8cf97" d="M0 440H1440V490H0z"/>
+<g><rect x="222" y="150" width="16" height="300" fill="#0e3f46"/><path d="M130 100h178l44 42-44 42H130a18 18 0 0 1-18-18v-48a18 18 0 0 1 18-18z" fill="#d93a24"/><path d="M136 112h166l32 30-32 30H136a12 12 0 0 1-12-12v-36a12 12 0 0 1 12-12z" fill="none" stroke="#fff3d6" stroke-width="4"/><text x="220" y="154" text-anchor="middle" font-family="Bowlby One,Arial Black" font-size="33" fill="#fff3d6">REPAIR</text><circle cx="230" cy="222" r="34" fill="#ffd45e"/><text x="230" y="232" text-anchor="middle" font-family="Bowlby One,Arial Black" font-size="25" fill="#0e3f46">OK</text></g>
+<path fill="#0e3f46" opacity=".18" d="M440 450H1020L1100 474H520z"/>
+<rect x="440" y="225" width="580" height="225" fill="#fff8e6"/><path fill="#e3d2a8" d="M440 225H1020V262L440 278z"/><rect x="440" y="408" width="580" height="42" fill="#d93a24"/>
+<g><rect x="640" y="278" width="164" height="172" fill="url(#bay)"/><rect x="832" y="278" width="164" height="172" fill="url(#bay)"/><g fill="#fff3d6" stroke="#cdb98a" stroke-width="2"><path d="M640 278h164v14H640zM640 292h164v14H640zM832 278h164v18H832zM832 296h164v18H832zM832 314h164v18H832z"/></g>
+<g fill="#7a4420"><path d="M650 330h38v5h-38zM650 352h38v5h-38zM765 322h30v5h-30z"/></g><g fill="#0e3f46"><path d="M655 316h7v14h-7zM666 320h9v10h-9zM655 340h12v12h-12zM772 310h8v12h-8z"/></g>
+<rect x="714" y="394" width="16" height="56" fill="#56757a"/><rect x="662" y="388" width="120" height="8" fill="#0e3f46"/><g fill="#1f8f8a"><use href="#bug" transform="translate(654 325) scale(.78)"/></g>
+<g transform="translate(884 346)"><circle cx="22" cy="12" r="12" fill="#c98a5e"/><path d="M8 9a14 13 0 0 1 28 0h6v4H8z" fill="#d93a24"/><path d="M4 32q18-14 36 0v38H4z" fill="#1c5b66"/><path d="M7 68h13v36H7zM24 68h13v36H24z" fill="#174a53"/><path d="M38 34l26 14-4 8-24-10z" fill="#1c5b66"/><circle cx="64" cy="53" r="5" fill="#c98a5e"/><path d="M60 24l8 4-2 24-6-1z" fill="#9db4b6"/></g>
+<g fill="#14282b"><circle cx="970" cy="434" r="16"/><circle cx="970" cy="406" r="14"/></g><g fill="#c9762f"><circle cx="970" cy="434" r="6"/><circle cx="970" cy="406" r="5"/></g></g>
+<rect x="466" y="286" width="86" height="96" fill="url(#gl)" stroke="#0e3f46" stroke-width="5"/><path d="M480 372L530 292" stroke="#fff" stroke-width="7" opacity=".7"/><rect x="568" y="286" width="54" height="164" fill="#0e3f46"/><rect x="575" y="294" width="40" height="92" fill="url(#gl)"/><rect x="578" y="318" width="34" height="18" rx="3" fill="#d93a24"/><text x="595" y="331" text-anchor="middle" font-family="Work Sans,Arial" font-weight="700" font-size="11" fill="#fff">OPEN</text>
+<path fill="#d93a24" d="M396 214L1084 176V208L400 250z"/><path fill="#8f2010" d="M400 250L1084 208V217L401 260z"/><path fill="#ff7b5f" d="M396 214L1084 176V182L396 221z"/>
+<g fill="#0e3f46"><path d="M540 160h10v46h-10zM880 150h10v38h-10z"/></g><rect x="482" y="68" width="466" height="98" rx="20" fill="#0e3f46"/><rect x="490" y="76" width="450" height="82" rx="14" fill="none" stroke="#ffd45e" stroke-width="4"/>
+<text data-s="name" x="715" y="130" text-anchor="middle" font-family="Bowlby One,Arial Black" font-size="35" fill="#fff3d6">Main Street Auto</text>
+<path fill="#3d5b60" d="M0 484H1440V560H0z"/><path fill="#fff3d6" opacity=".75" d="M20 526h90v6h-90zM200 526h90v6h-90zM380 526h90v6h-90zM560 526h90v6h-90zM740 526h90v6h-90zM920 526h90v6h-90zM1100 526h90v6h-90zM1280 526h90v6h-90z"/>
+<g transform="translate(1068 372)"><ellipse cx="146" cy="108" rx="150" ry="9" fill="#0e3f46" opacity=".25"/><path fill="#d93a24" d="M6 78C4 58 10 50 30 48L84 44C96 18 108 6 128 4H176Q188 4 188 16V46H282L284 82H250A30 30 0 0 0 190 82H92A30 30 0 0 0 32 82H10z"/><path fill="#8f2010" d="M6 66H283L284 82H250A30 30 0 0 0 190 82H92A30 30 0 0 0 32 82H10Q6 76 6 66z"/><path fill="url(#gl)" d="M98 44C106 26 114 16 128 15H146V44zM153 15H174Q178 15 178 20V44H153z"/><path stroke="#8f2010" stroke-width="2" d="M150 46V74M92 48L90 60"/><g fill="#14282b"><circle cx="62" cy="84" r="25"/><circle cx="220" cy="84" r="25"/></g><g fill="#fff3d6"><circle cx="62" cy="84" r="11"/><circle cx="220" cy="84" r="11"/></g><circle cx="15" cy="58" r="6" fill="#ffe9a8"/></g>
+<g class="drive"><g fill="#ffd45e"><use href="#bug" transform="translate(0 440) scale(1.15)"/></g></g>
+</svg></section>
+<section class="info"><div class="wrap"><div><b data-open>Open weekdays</b><span data-s="hours">Monday to Friday, 8:00 AM to 5:30 PM</span></div><div><b data-s="street">123 Main Street</b><span data-s="town">Your Town, NC</span></div><div><b data-s="phone">(910) 555-0100</b>Walk-ins welcome, calls get you in faster</div></div></section>
+<section class="board sec" id="menu"><div class="wrap"><h2>What's on the menu</h2><p>Straightforward work at prices you can read from the parking lot. We'll always quote it before we start.</p>
+<div class="menu" id="m"></div><p class="note">Sample prices for this demo. Your real prices, or no prices at all, go here.</p></div></section>
+<section class="sec" id="how"><div class="wrap"><h2>Three stops and you're rolling</h2><div class="steps">
+<div><svg viewBox="0 0 360 190" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path fill="#79cfca" d="M0 0h360v190H0z"/><path fill="#0e3f46" d="M80 78q0-34 100-34t100 34v22q0 8-8 8h-34q-8 0-8-8V84q-50-9-100 0v16q0 8-8 8H88q-8 0-8-8z"/><path fill="#d93a24" d="M136 92h88l34 62q6 14-8 14H110q-14 0-8-14z"/><circle cx="180" cy="130" r="25" fill="#fff3d6"/><circle cx="180" cy="130" r="9" fill="#0e3f46"/></svg><h3>Give us a ring</h3><p>Tell us what the car is doing. We'll find a time that works and tell you what to expect.</p></div>
+<div><svg viewBox="0 0 360 190" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path fill="#ffd45e" d="M0 0h360v190H0z"/><rect x="118" y="26" width="124" height="180" rx="10" fill="#0e3f46"/><rect x="130" y="44" width="100" height="160" fill="#fff"/><rect x="154" y="16" width="52" height="24" rx="6" fill="#d93a24"/><g stroke="#0e3f46" stroke-width="6"><path d="M166 74h50M166 102h50M166 130h38M166 158h50"/></g><path d="M140 73l6 6 10-13M140 101l6 6 10-13M140 129l6 6 10-13" fill="none" stroke="#d93a24" stroke-width="5"/></svg><h3>We look it over</h3><p>You get a plain-English rundown and a price. Nothing gets fixed until you say so.</p></div>
+<div><svg viewBox="0 0 360 190" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path fill="#d93a24" d="M0 0h360v190H0z"/><circle cx="120" cy="88" r="46" fill="none" stroke="#fff3d6" stroke-width="16"/><path fill="#ffd45e" d="M158 78h136l16 16-16 16h-12l-10-10-10 10-10-10-12 12h-82z"/><path fill="#0e3f46" d="M96 122l24 8-16 52-24-8z"/></svg><h3>Grab your keys</h3><p>We walk you through what we did, hand back the keys, and you're on your way.</p></div></div></div></section>
+<section class="deals sec" id="deals"><div class="wrap"><h2>Clip one before you come in</h2><div class="cps">
+<div class="cp"><span class="big">$10 off</span><h3>Any oil change</h3><p>Show this on your phone when you drop off.</p><small>Sample offer</small></div>
+<div class="cp"><span class="big">Free</span><h3>Brake check</h3><p>Hear a squeal? We'll pull a wheel and take a look.</p><small>Sample offer</small></div>
+<div class="cp"><span class="big">10% off</span><h3>First visit</h3><p>New around here? Consider it a handshake.</p><small>Sample offer</small></div></div></div></section>
+<section class="sec"><div class="wrap revs"><h2>What the neighbors say</h2><div class="rev"><p>This is where a real review from one of your customers goes, word for word, with a link to the rest on Google.</p><small>Placeholder: customer name and town</small></div></div></section>
+<section class="visit sec" id="visit"><div class="wrap"><div><h2>Come see us</h2><dl><div><dt>Address</dt><dd><span data-s="street">123 Main Street</span>, <span data-s="town">Your Town, NC</span></dd></div><div><dt>Hours</dt><dd data-s="hours">Monday to Friday, 8:00 AM to 5:30 PM</dd></div><div><dt>Email</dt><dd><a data-mail href="mailto:hello@yourshop.example" data-s="email">hello@yourshop.example</a></dd></div></dl><div class="acts"><a class="btn alt" data-map href="https://www.google.com/maps">Get directions</a></div></div>
+<div class="sign"><div><h3>Next exit: a fixed car</h3><a class="big" data-tel href="tel:+19105550100" data-s="phone">(910) 555-0100</a>Call and talk to a real person</div></div></div></section></main>
+<footer><div class="wrap"><span><b data-s="name">Main Street Auto</b>, <span data-s="street">123 Main Street</span>, <span data-s="town">Your Town, NC</span></span><span>Demo site. Shop details, prices and offers are samples.</span></div></footer>
+<script>
+/* ===== EDIT THIS BLOCK FOR EACH SHOP: it updates the whole page ===== */
+const SHOP = {
+  name:   "Main Street Auto",
+  phone:  "(910) 555-0100",
+  street: "123 Main Street",
+  town:   "Your Town, NC",
+  email:  "hello@yourshop.example",
+  hours:  "Monday to Friday, 8:00 AM to 5:30 PM",
+  days: [1,2,3,4,5], opens: 8, closes: 17.5   // 0 = Sunday, 17.5 = 5:30 PM
+};
+/* ==================================================================== */
+for (const e of document.querySelectorAll("[data-s]")) e.textContent = SHOP[e.dataset.s];
+for (const e of document.querySelectorAll("[data-tel]")) e.href = "tel:+1" + SHOP.phone.replace(/\D/g, "");
+for (const e of document.querySelectorAll("[data-mail]")) e.href = "mailto:" + SHOP.email;
+for (const e of document.querySelectorAll("[data-map]")) e.href = "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(SHOP.name + " " + SHOP.street + " " + SHOP.town);
+{
+  const now = new Date(new Date().toLocaleString("en-US", {timeZone: "America/New_York"}));
+  const h = now.getHours() + now.getMinutes() / 60;
+  const open = SHOP.days.includes(now.getDay()) && h >= SHOP.opens && h < SHOP.closes;
+  for (const e of document.querySelectorAll("[data-open]")) e.textContent = open ? "Open right now" : "Closed right now";
+}
+
+{const M=[["Oil and filter change","$49","Fresh oil, new filter, fluids topped off"],["Brake pads, per axle","$180","Pads fitted, rotors measured, road tested"],["Check engine light","$95","Codes read and the actual cause tracked down"],["Tire rotation","$25","Rotated, balanced and set to the right pressure"],["A/C service","$140","Leak check and recharge before the heat hits"],["Battery and install","$165","Tested first, replaced only if it needs it"],["Tune-up","$190","Plugs, filters and a good going-over"],["Everything else","Ask us","Suspension, exhaust, belts, hoses, odd noises"]];
+document.getElementById("m").innerHTML=M.map(r=>`<div><div class="l" style="padding:0"><span>${r[0]}</span><i></i><span>${r[1]}</span></div><p>${r[2]}</p></div>`).join("")}
+</script></body></html>
